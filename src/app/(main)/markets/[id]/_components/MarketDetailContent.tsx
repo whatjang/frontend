@@ -1,8 +1,11 @@
 "use client";
 
+import { useEffect, useRef } from "react";
+
 import Spinner from "@/src/components/common/Spinner";
 import { useCurrentLocation } from "@/src/hooks/location/useCurrentLocation";
 import { useMarketDetail } from "@/src/hooks/market/useMarketDetail";
+import { trackEvent } from "@/src/lib/analytics/analytics";
 
 import BottomActions from "./BottomActions";
 import Intro from "./Intro";
@@ -27,6 +30,20 @@ export default function MarketDetailContent({
     marketId,
     coordinates,
   });
+
+  const trackedMarketId = useRef<number | null>(null);
+
+  useEffect(() => {
+    if (!market) return;
+    if (trackedMarketId.current === market.market_id) return;
+
+    trackedMarketId.current = market.market_id;
+
+    trackEvent("market_view", {
+      market_id: market.market_id,
+      market_name: market.name,
+    });
+  }, [market]);
 
   if (isPending) {
     return (

@@ -2,6 +2,7 @@
 
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
+import { trackEvent } from "@/src/lib/analytics/analytics";
 import {
   addReportBookmark,
   removeReportBookmark,
@@ -21,13 +22,22 @@ export function useReportBookmark() {
       bookmarked ? removeReportBookmark(reportId) : addReportBookmark(reportId),
 
     onSuccess: (response, { reportId }) => {
+      const isBookmarked = response.result.bookmarked;
+
+      trackEvent(
+        isBookmarked ? "report_bookmark_add" : "report_bookmark_remove",
+        {
+          report_id: reportId,
+        }
+      );
+
       queryClient.setQueryData<ReportDetailResult>(
         ["report", "detail", reportId],
         (report) =>
           report
             ? {
                 ...report,
-                bookmarked: response.result.bookmarked,
+                bookmarked: isBookmarked,
               }
             : report
       );

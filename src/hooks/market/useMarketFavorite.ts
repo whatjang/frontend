@@ -2,6 +2,7 @@
 
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
+import { trackEvent } from "@/src/lib/analytics/analytics";
 import {
   addMarketFavorite,
   removeMarketFavorite,
@@ -37,6 +38,13 @@ export function useMarketFavorite() {
       queryClient.invalidateQueries({
         queryKey: ["favorite-markets"],
       });
+
+      trackEvent(
+        isFavorite ? "market_favorite_remove" : "market_favorite_add",
+        {
+          market_id: marketId,
+        }
+      );
     },
   });
 }
