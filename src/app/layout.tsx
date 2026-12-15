@@ -2,6 +2,7 @@ import "./globals.css";
 
 import type { Metadata, Viewport } from "next";
 
+import GoogleAnalytics from "@/src/components/analytics/GoogleAnalytics";
 import MemberRouteGuard from "@/src/components/auth/MemberRouteGuard";
 import { COLORS } from "@/src/constants/theme";
 import QueryProvider from "@/src/providers/QueryProvider";
@@ -52,9 +53,10 @@ export default function RootLayout({
   return (
     <html lang="ko" className="h-full antialiased">
       <body className="flex min-h-full flex-col">
+        <GoogleAnalytics />
+
         <QueryProvider>
           <AuthInitializer />
-
           <MemberRouteGuard>{children}</MemberRouteGuard>
         </QueryProvider>
       </body>
