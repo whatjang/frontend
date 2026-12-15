@@ -1,5 +1,9 @@
 "use client";
 
+import { useEffect, useRef } from "react";
+
+import { trackEvent } from "@/src/lib/analytics/analytics";
+
 import useReportDetail from "../_hooks/useReportDetail";
 import { ReportCard } from "./ReportCard";
 import { ReportInteractionSection } from "./ReportInteractionSection";
@@ -10,6 +14,18 @@ interface ReportDetailContentProps {
 
 export function ReportDetailContent({ reportId }: ReportDetailContentProps) {
   const { data: report, isLoading, isError } = useReportDetail(reportId);
+  const trackedReportId = useRef<number | null>(null);
+
+  useEffect(() => {
+    if (!report) return;
+    if (trackedReportId.current === report.report_id) return;
+
+    trackedReportId.current = report.report_id;
+
+    trackEvent("report_view", {
+      report_id: report.report_id,
+    });
+  }, [report]);
 
   if (isLoading) {
     return (

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 
+import { trackEvent } from "@/src/lib/analytics/analytics";
 import { completeOnboarding } from "@/src/lib/api/member";
 
 import { TERMS } from "../_data/terms";
@@ -23,6 +24,10 @@ export default function useCompleteOnboarding() {
       const response = await completeOnboarding({
         nickname: nickname.trim(),
         consents,
+      });
+
+      trackEvent("signup_complete", {
+        method: "kakao",
       });
 
       return response;

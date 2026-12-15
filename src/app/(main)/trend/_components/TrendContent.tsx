@@ -1,9 +1,11 @@
 "use client";
 
 import { InfoIcon } from "lucide-react";
+import { useEffect, useRef } from "react";
 
 import Spinner from "@/src/components/common/Spinner";
 import { useWeeklyCuration } from "@/src/hooks/curation/useWeeklyCuration";
+import { trackEvent } from "@/src/lib/analytics/analytics";
 
 import TrendInsightCard from "./TrendInsightCard";
 import TrendMarketList from "./TrendMarketList";
@@ -14,6 +16,14 @@ interface TrendContentProps {
 
 export default function TrendContent({ initialKeywordId }: TrendContentProps) {
   const { data, isPending, error } = useWeeklyCuration();
+  const hasTracked = useRef(false);
+
+  useEffect(() => {
+    if (!data || hasTracked.current) return;
+
+    hasTracked.current = true;
+    trackEvent("trend_view");
+  }, [data]);
 
   if (isPending) {
     return (

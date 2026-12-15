@@ -2,6 +2,7 @@
 
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
+import { trackEvent } from "@/src/lib/analytics/analytics";
 import {
   createReport,
   type CreateReportParams,
@@ -14,6 +15,8 @@ export default function useCreateReport() {
     mutationFn: (params: CreateReportParams) => createReport(params),
 
     onSuccess: async () => {
+      trackEvent("report_create");
+
       await Promise.all([
         queryClient.invalidateQueries({
           queryKey: ["report", "feed"],

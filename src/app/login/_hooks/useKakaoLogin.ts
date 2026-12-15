@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
+import { trackEvent } from "@/src/lib/analytics/analytics";
 import { loginWithKakao } from "@/src/lib/api/auth";
 import { getMyInfo } from "@/src/lib/api/member";
 import { useAuthStore } from "@/src/stores/authStore";
@@ -75,6 +76,10 @@ export function useKakaoLogin() {
         const memberResponse = await getMyInfo();
 
         setMember(memberResponse.result);
+
+        trackEvent("login", {
+          method: "kakao",
+        });
 
         if (memberResponse.result.signup_status === "PENDING") {
           router.replace(SIGNUP_TERMS_PATH);

@@ -4,6 +4,7 @@ import { TrendingUp } from "lucide-react";
 import { useState } from "react";
 
 import { CURATION_SOURCE_LABELS } from "@/src/constants/curation";
+import { trackEvent } from "@/src/lib/analytics/analytics";
 import type { CurationTrend } from "@/src/types/curation";
 import { formatGrowthRate } from "@/src/utils/curation";
 import { formatDateTime } from "@/src/utils/date";
@@ -106,7 +107,16 @@ export default function TrendInsightCard({
               key={trend.keyword_id}
               type="button"
               aria-pressed={isSelected}
-              onClick={() => setSelectedKeywordId(trend.keyword_id)}
+              onClick={() => {
+                if (isSelected) return;
+
+                setSelectedKeywordId(trend.keyword_id);
+
+                trackEvent("trend_keyword_select", {
+                  keyword_id: trend.keyword_id,
+                  keyword: trend.keyword,
+                });
+              }}
               className={`cursor-pointer rounded-full border px-2 py-1 text-xs font-semibold transition-colors ${
                 isSelected
                   ? "border-green bg-light-green text-green"

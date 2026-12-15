@@ -1,6 +1,7 @@
 "use client";
 
 import KakaoMap from "@/src/components/map/KakaoMap";
+import { trackEvent } from "@/src/lib/analytics/analytics";
 import type { Coordinates } from "@/src/lib/browser/geolocation";
 import { buildKakaoDirectionsUrl } from "@/src/lib/kakao/mapLink";
 
@@ -33,6 +34,10 @@ export default function MarketMap({
             longitude: currentCoordinates.longitude,
           }
         : undefined,
+    });
+
+    trackEvent("market_directions", {
+      market_id: marketId,
     });
 
     window.open(url, "_blank", "noopener,noreferrer");
