@@ -2,8 +2,7 @@
 
 강원도 전통시장과 오일장의 장날, 먹거리, 주변 관광 정보를 연결하는 로컬 장터 여행 서비스입니다.
 
-사용자의 **위치와 방문 날짜**를 기반으로 시장을 탐색하고,  
-시장 상세 정보부터 먹거리 트렌드, 현장 제보, 주변 관광지와 길찾기까지 하나의 흐름으로 제공합니다.
+사용자의 위치와 방문 날짜를 기반으로 시장을 탐색하고, 시장 상세 정보부터 먹거리 트렌드, 현장 제보, 주변 관광지와 길찾기까지 하나의 흐름으로 제공합니다.
 
 [🌐 서비스 바로가기](https://whatjang.vercel.app)  
 [🎬 시연 영상 바로가기](https://www.youtube.com/watch?v=0FH0gSDhptQ)
@@ -89,57 +88,20 @@
 
 ## Features
 
-### Market
-
-- 전통시장 목록 및 키워드 검색
-- 현재 위치 기반 가까운 시장 탐색 및 거리 정보 제공
-- 시장별 장날, 대표 이미지, 대표 상품, 편의시설 및 상세 정보 조회
-- 시장 상세 내 현장 제보 목록 조회
-- 시장 즐겨찾기 및 마이페이지 연동
-
-### Market Calendar
-
-- 홈에서 오늘 열리는 시장 탐색
-- 월 / 주 단위 장날 캘린더
-- 날짜별 운영 시장 조회
-- 선택 날짜와 시장 목록 연동
-
-### Weekly Curation
-
-- 주간 먹거리 트렌드 조회
-- 검색 · 쇼핑 증가율 및 주요 지표 제공
-- 데이터 출처 및 수집 상태 표시
-- 트렌드 기반 추천 시장 제공
-- 홈에서 선택한 트렌드와 상세 인사이트 연동
-
-### Report
-
-- 시장 이용자 제보 등록 · 조회 · 삭제
-- 최대 3장의 제보 이미지 첨부
-- 시장명 키워드 및 제보 카테고리 기반 피드 필터링
-- 제보 피드 이미지 그리드 및 상세 이미지 캐러셀 제공
-- 제보 상세 댓글 · 대댓글 조회, 등록 및 삭제
-- 도움됨 · 잘못된 정보 사용자 반응 등록 · 변경 · 취소
-- 제보 북마크 등록 · 해제
-- 시장 상세 내 제보 목록 연동
-- 마이페이지 내 제보 · 북마크 제보 조회 및 페이지 탐색
-
-### Local Tour
-
-- 시장 주변 음식점 · 관광지 · 카페 조회
-- Kakao Maps 기반 장소 탐색
-- 장소 목록과 지도 선택 상태 연동
-- 주변 장소 상세 정보 조회
-- 운영시간, 휴무일, 주차, 메뉴, 전화번호 및 홈페이지 정보 제공
-- 현재 위치 기반 도보 · 자전거 길찾기
-- Kakao Maps 길찾기 연동
-
-### Authentication
-
-- Kakao OAuth 로그인
-- 회원 온보딩 상태 기반 접근 제어
-- 인증 요청의 Access Token 자동 첨부
-- Access Token 만료 시 자동 갱신 및 기존 요청 재처리
+| Category                 | Features                                                                                       |
+| ------------------------ | ---------------------------------------------------------------------------------------------- |
+| **Market**               | 전통시장 목록 및 키워드 검색, 현재 위치 기반 가까운 시장 탐색, 거리 정보 제공                  |
+| **Market Detail**        | 시장별 장날, 대표 이미지, 대표 상품, 편의시설 및 상세 정보 조회, 현장 제보 목록 연동           |
+| **Market Calendar**      | 오늘 열리는 시장 탐색, 월 / 주 단위 장날 캘린더, 날짜별 운영 시장 조회                         |
+| **Weekly Curation**      | 주간 먹거리 트렌드, 검색 · 쇼핑 증가율 및 주요 지표, 데이터 출처 및 수집 상태 표시             |
+| **Trend Recommendation** | 트렌드 기반 추천 시장 제공, 홈에서 선택한 트렌드와 상세 인사이트 연동                          |
+| **Report**               | 시장 이용자 제보 등록 · 조회 · 삭제, 최대 3장 이미지 첨부, 카테고리 및 키워드 기반 피드 필터링 |
+| **Report Interaction**   | 댓글 · 대댓글, 도움됨 · 잘못된 정보 반응, 제보 북마크 등록 · 해제                              |
+| **My Page**              | 내 제보 및 북마크 제보 조회, 페이지 탐색, 시장 즐겨찾기 연동                                   |
+| **Local Tour**           | 시장 주변 음식점 · 관광지 · 카페 조회, 장소 목록과 지도 선택 상태 연동                         |
+| **Place Detail**         | 운영시간, 휴무일, 주차, 메뉴, 전화번호 및 홈페이지 정보 제공                                   |
+| **Directions**           | 현재 위치 기반 도보 · 자전거 길찾기, Kakao Maps 길찾기 연동                                    |
+| **Authentication**       | Kakao OAuth 로그인, 회원 온보딩 상태 기반 접근 제어, Access Token 자동 갱신 및 요청 재처리     |
 
 ---
 
@@ -147,31 +109,32 @@
 
 ### 1. Server State & Cache Synchronization
 
-TanStack Query를 기반으로 서버 상태를 관리하고,
-Zustand는 인증과 회원 정보 등 클라이언트 전역 상태에 사용합니다.
+TanStack Query를 기반으로 서버 상태를 관리하고, Zustand는 인증과 회원 정보 등 클라이언트 전역 상태에 사용합니다.
 
-Query Key에 검색 조건, 위치, 날짜, 카테고리 등을 포함해
-동일한 데이터라도 조회 조건별로 독립적인 캐시를 관리합니다.
+| 항목                  | 구현 내용                                              |
+| --------------------- | ------------------------------------------------------ |
+| Server State          | TanStack Query 기반 API 데이터 관리                    |
+| Client State          | Zustand 기반 인증 및 회원 정보 관리                    |
+| Query Key             | 검색 조건, 위치, 날짜, 카테고리별 독립적인 캐시 관리   |
+| Cache Policy          | `staleTime` 1분, `refetchOnWindowFocus` 비활성화       |
+| Cache Synchronization | 제보, 반응, 북마크, 댓글 변경 후 관련 Query Cache 갱신 |
 
-공통 Query 설정에서는 `staleTime`을 1분으로 두고
-`refetchOnWindowFocus`를 비활성화해 불필요한 재요청을 줄였습니다.
-
-제보 등록 · 삭제, 사용자 반응, 북마크, 댓글 등의 상태 변경 후에는
-관련 Query Cache를 함께 갱신해 피드 · 상세 · 시장 상세 · 마이페이지 간 상태를 동기화합니다.
+제보 등록 · 삭제, 사용자 반응, 북마크, 댓글 등의 상태 변경 후 관련 Query Cache를 갱신해 피드 · 상세 · 시장 상세 · 마이페이지 간 상태를 동기화합니다.
 
 ### 2. API Client & Authentication
 
 Axios 기반 공통 API Client에서 인증과 오류 처리를 관리합니다.
 
-- 인증 요청에 Access Token 자동 추가
-- 인증이 필요하지 않은 요청 분리
-- `401 Unauthorized` 응답 시 Token Refresh
-- Refresh 성공 후 기존 요청 자동 재시도
-- Refresh 실패 시 인증 상태 초기화
-- API 오류를 공통 `ApiError` 형태로 변환
+| 기능           | 구현 내용                                              |
+| -------------- | ------------------------------------------------------ |
+| Access Token   | 인증 요청에 Access Token 자동 첨부                     |
+| Public API     | 인증이 필요하지 않은 요청 분리                         |
+| Token Refresh  | `401 Unauthorized` 응답 시 Access Token 갱신           |
+| Request Retry  | Refresh 성공 후 기존 요청 자동 재시도                  |
+| Error Handling | Refresh 실패 시 인증 상태 초기화 및 API 오류 공통 처리 |
+| Concurrency    | 하나의 Refresh Promise를 공유해 중복 토큰 갱신 방지    |
 
-여러 요청에서 동시에 Access Token이 만료되더라도
-하나의 Refresh Promise를 공유해 **중복 토큰 갱신 요청을 방지**합니다.
+**Token Refresh Flow**
 
 ```text
 API Requests
@@ -191,23 +154,27 @@ Request Retry
 
 ### 3. Data Fetching & Request Optimization
 
-시장 목록, 제보 피드, 마이페이지 제보 목록은
-TanStack Query를 기반으로 필요한 시점에 데이터를 점진적으로 조회합니다.
+| 기능            | 구현 내용                                               |
+| --------------- | ------------------------------------------------------- |
+| Infinite Scroll | `IntersectionObserver` 기반 시장 목록 및 제보 피드 조회 |
+| Pagination      | 마이페이지 내 제보 · 북마크 제보 3개 단위 페이지 탐색   |
+| Debounce        | 검색 입력 시 불필요한 API 요청 감소                     |
+| Query Caching   | 조회 조건별 데이터 캐싱 및 재사용                       |
+| Lazy Request    | 사용자가 길찾기 버튼을 선택한 시점에 경로 API 요청      |
 
-시장 목록과 제보 피드는 `IntersectionObserver` 기반 무한 스크롤을 적용하고,
-마이페이지의 내 제보 · 북마크 제보는 데이터를 추가 조회하면서
-3개 단위 페이지 탐색 UI로 제공합니다.
-
-검색 입력에는 Debounce를 적용해
-사용자가 입력하는 동안 발생하는 불필요한 API 요청을 줄였습니다.
-
-관광지 길찾기는 페이지 진입 시 요청하지 않고
-사용자가 길찾기 버튼을 선택한 시점에만 현재 위치와 경로 API를 요청합니다.
+TanStack Query를 활용해 필요한 시점에 데이터를 점진적으로 조회하고, 사용자 행동에 맞춰 불필요한 요청을 줄입니다.
 
 ### 4. Shared Kakao Map
 
-시장 상세와 관광 기능에서 사용하는 지도 로직을
-공통 `KakaoMap` 컴포넌트로 분리했습니다.
+시장 상세와 관광 기능에서 사용하는 지도 로직을 공통 `KakaoMap` 컴포넌트로 분리했습니다.
+
+| 기능           | 구현 내용                       |
+| -------------- | ------------------------------- |
+| SDK Loading    | Kakao Maps SDK 로딩 관리        |
+| Marker         | 시장 및 주변 장소 Marker 표시   |
+| Custom Overlay | 지도 내 사용자 정의 정보 표시   |
+| Selection      | 선택된 Marker 상태 관리         |
+| Map Control    | 지도 중심 이동 및 상호작용 관리 |
 
 ```text
 Market Detail ─┐
@@ -215,28 +182,46 @@ Market Detail ─┐
 Local Tour ────┘
 ```
 
-Kakao Maps SDK Loading, Marker, Custom Overlay,
-선택 Marker 표시와 지도 중심 이동 등의 동작을 공통 컴포넌트에서 관리합니다.
+### 5. Google Analytics 4 (GA4)
 
-### 5. PWA & Runtime Caching
+Google Analytics 4를 연동해 주요 사용자 행동을 이벤트 기반으로 추적합니다.
+
+| 추적 영역       | 주요 이벤트                                         |
+| --------------- | --------------------------------------------------- |
+| Page View       | SPA 페이지 이동에 따른 페이지뷰                     |
+| Authentication  | `login`, `signup_complete`                          |
+| Market          | `market_search`, `market_view`, `market_directions` |
+| Market Favorite | `market_favorite_add`, `market_favorite_remove`     |
+| Nearby Places   | `nearby_places_view`, `nearby_place_directions`     |
+| Report          | `report_view`, `report_create`                      |
+| Report Reaction | `report_like`, `report_incorrect`                   |
+| Report Comment  | `report_comment_create`                             |
+| Report Bookmark | `report_bookmark_add`, `report_bookmark_remove`     |
+| Weekly Curation | `trend_view`, `trend_keyword_select`                |
+
+**Analytics Implementation**
+
+- 공통 `trackEvent` 함수로 이벤트 전송 관리
+- 사용자 행동 및 API 요청 성공 시점에 맞춰 이벤트 수집
+- 중복 이벤트 방지를 위한 컴포넌트별 추적 처리
+- 개발 환경에서는 이벤트 전송 제한
+- Production 환경에서만 GA4 동작
+- `NEXT_PUBLIC_GA_ID` 환경 변수로 측정 ID 관리
+
+GitHub Actions와 Vercel 배포 환경에 GA4 환경 변수를 연동해 배포 환경별 설정을 관리합니다.
+
+### 6. PWA & Runtime Caching
 
 모바일 환경을 고려해 PWA와 Workbox Runtime Cache를 적용했습니다.
 
-| Resource     | Strategy               |
-| ------------ | ---------------------- |
-| Font         | Cache First            |
-| Static Image | Stale While Revalidate |
-| GET API      | Network First          |
-| Document     | Offline Fallback       |
+| Resource     | Strategy               | Description                      |
+| ------------ | ---------------------- | -------------------------------- |
+| Font         | Cache First            | 캐시된 폰트 우선 사용            |
+| Static Image | Stale While Revalidate | 캐시 표시 후 백그라운드 갱신     |
+| GET API      | Network First          | 네트워크 우선, 실패 시 캐시 활용 |
+| Document     | Offline Fallback       | 오프라인 대체 화면 제공          |
 
-GET API는 네트워크 응답을 우선 사용하고,
-일시적인 네트워크 문제 발생 시 캐시된 데이터를 활용합니다.
-
-이미지는 캐시된 리소스를 우선 표시하면서
-백그라운드에서 새로운 데이터를 갱신합니다.
-
-또한 Web App Manifest와 Service Worker를 통해
-Standalone App 및 Offline Fallback을 지원합니다.
+Web App Manifest와 Service Worker를 통해 Standalone App 및 Offline Fallback을 지원합니다.
 
 ---
 
@@ -253,6 +238,7 @@ Standalone App 및 Offline Fallback을 지원합니다.
 | HTTP Client  | Axios                             |
 | Map          | react-kakao-maps-sdk · Kakao Maps |
 | PWA          | @ducanh2912/next-pwa · Workbox    |
+| Analytics    | Google Analytics 4                |
 | CI/CD        | GitHub Actions · Vercel           |
 
 ---
@@ -286,8 +272,7 @@ Standalone App 및 Offline Fallback을 지원합니다.
          Backend API
 ```
 
-단순 API 요청은 Query Hook에서 Domain API를 직접 사용하고,
-여러 API의 조합이나 데이터 가공이 필요한 경우에만 Service 계층을 사용합니다.
+단순 API 요청은 Query Hook에서 Domain API를 직접 사용하고, 여러 API의 조합이나 데이터 가공이 필요한 경우에만 Service 계층을 사용합니다.
 
 ---
 
@@ -312,15 +297,15 @@ src/
 └── utils/        # 공통 Utility
 ```
 
-페이지 전용 컴포넌트와 Hook은 해당 Route 내부에 배치하고,
-여러 화면에서 실제로 재사용되는 로직만 공통 영역으로 분리합니다.
+페이지 전용 컴포넌트와 Hook은 해당 Route 내부에 배치하고, 여러 화면에서 실제로 재사용되는 로직만 공통 영역으로 분리합니다.
 
 ---
 
 ## CI/CD
 
-GitHub Actions와 Vercel CLI를 기반으로
-코드 검증과 Preview / Production 배포를 자동화했습니다.
+GitHub Actions와 Vercel CLI를 기반으로 코드 검증과 Preview / Production 배포를 자동화했습니다.
+
+### CI Pipeline
 
 ```text
 Pull Request
@@ -334,15 +319,16 @@ develop / main
      ├── ESLint
      ├── Prettier Check
      └── Next.js Build
-
-
-Push develop ────────► Vercel Preview
-
-Push main ───────────► Vercel Production
 ```
 
-`npm run check`에서 TypeScript, ESLint, Prettier 검증을 수행하고
-CI에서 Next.js Build까지 완료되어야 코드 검증이 완료됩니다.
+### Deployment
+
+| Trigger           | Deployment        |
+| ----------------- | ----------------- |
+| Push to `develop` | Vercel Preview    |
+| Push to `main`    | Vercel Production |
+
+`npm run check`에서 TypeScript, ESLint, Prettier 검증을 수행하고 CI에서 Next.js Build까지 완료되어야 코드 검증이 완료됩니다.
 
 ---
 
@@ -351,8 +337,10 @@ CI에서 Next.js Build까지 완료되어야 코드 검증이 완료됩니다.
 
 ### Requirements
 
-- Node.js 22
-- npm
+| 항목            | 버전 |
+| --------------- | ---- |
+| Node.js         | 22   |
+| Package Manager | npm  |
 
 ### Installation
 
@@ -366,11 +354,7 @@ npm install
 npm run dev
 ```
 
-개발 서버:
-
-```text
-http://localhost:3000
-```
+개발 서버: `http://localhost:3000`
 
 ### Environment Variables
 
@@ -378,11 +362,12 @@ http://localhost:3000
 cp .env.example .env.local
 ```
 
-```env
-NEXT_PUBLIC_KAKAO_REST_API_KEY=
-NEXT_PUBLIC_KAKAO_MAP_KEY=
-NEXT_PUBLIC_API_BASE_URL=
-```
+| Environment Variable             | Description                       |
+| -------------------------------- | --------------------------------- |
+| `NEXT_PUBLIC_KAKAO_REST_API_KEY` | Kakao REST API Key                |
+| `NEXT_PUBLIC_KAKAO_MAP_KEY`      | Kakao Maps JavaScript Key         |
+| `NEXT_PUBLIC_API_BASE_URL`       | Backend API Base URL              |
+| `NEXT_PUBLIC_GA_ID`              | Google Analytics 4 Measurement ID |
 
 ### Validation
 
@@ -404,13 +389,11 @@ npm run build:only
 {type}/{name}-{description}#{issue}
 ```
 
-주요 Branch Type:
-
-```text
-feature
-fix
-refactor
-```
+| Branch Type | Description    |
+| ----------- | -------------- |
+| `feature`   | 신규 기능 개발 |
+| `fix`       | 버그 수정      |
+| `refactor`  | 코드 구조 개선 |
 
 예시:
 
@@ -426,19 +409,16 @@ refactor/sheepyis-market-card-link#155
 {emoji} {Type}: {description}
 ```
 
-예시:
+| Type     | Example                               |
+| -------- | ------------------------------------- |
+| Feat     | ✨ Feat: 주간 먹거리 트렌드 API 연동  |
+| Fix      | 🐛 Fix: 관광지 상세 정보 UI 수정      |
+| Refactor | ♻️ Refactor: 시장 조회 로직 개선      |
+| Design   | 🎨 Design: 제보 카테고리 태그 UI 통일 |
+| Delete   | 🔥 Delete: 미사용 시장 제보 타입 제거 |
+| Docs     | 📝 Docs: README 업데이트              |
+| Release  | 🚀 Release: 프론트 주요 기능 반영     |
 
-```text
-✨ Feat: 주간 먹거리 트렌드 API 연동
-🐛 Fix: 관광지 상세 정보 UI 수정
-♻️ Refactor: 시장 조회 로직 개선
-🎨 Design: 제보 카테고리 태그 UI 통일
-🔥 Delete: 미사용 시장 제보 타입 제거
-📝 Docs: README 업데이트
-🚀 Release: 프론트 주요 기능 반영
-```
-
-기능 개발은 `develop` 브랜치를 기준으로 진행하고,
-작업 완료 후 Pull Request를 통해 반영합니다.
+기능 개발은 `develop` 브랜치를 기준으로 진행하고, 작업 완료 후 Pull Request를 통해 반영합니다.
 
 </details>
