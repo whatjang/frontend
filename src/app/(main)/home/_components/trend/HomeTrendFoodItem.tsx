@@ -33,7 +33,7 @@ export default function HomeTrendFoodItem({ trend }: HomeTrendFoodItemProps) {
 
           <div className="mt-5">
             <p className="text-deep-gray text-xs font-medium">
-              이번 주 검색 증가율
+              지난 주 대비 검색량 증감률
             </p>
 
             <p className="text-green mt-1 text-3xl font-bold">
