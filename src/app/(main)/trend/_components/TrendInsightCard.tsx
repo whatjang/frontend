@@ -76,14 +76,14 @@ export default function TrendInsightCard({
           </p>
 
           <span className="text-deep-gray mb-0.5 text-xs font-medium">
-            검색 증가율
+            지난 주 대비 검색량 증감률
           </span>
         </div>
       </div>
 
       <div className="mt-4 grid grid-cols-3 gap-2">
         <MetricItem
-          label="쇼핑 증가율"
+          label="쇼핑 증감률"
           value={formatGrowthRate(selectedTrend.shopping_growth_rate)}
         />
 
