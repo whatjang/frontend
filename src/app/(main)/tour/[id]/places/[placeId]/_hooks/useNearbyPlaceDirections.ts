@@ -2,6 +2,7 @@
 
 import { useMutation } from "@tanstack/react-query";
 
+import { trackEvent } from "@/src/lib/analytics/analytics";
 import { getNearbyPlaceDirections } from "@/src/lib/api/market/nearby";
 import type { GetNearbyPlaceDirectionsParams } from "@/src/types/tour";
 
@@ -23,6 +24,13 @@ export function useNearbyPlaceDirections({
       );
 
       return response.result;
+    },
+
+    onSuccess: () => {
+      trackEvent("nearby_place_directions", {
+        market_id: marketId,
+        place_id: placeId,
+      });
     },
   });
 }

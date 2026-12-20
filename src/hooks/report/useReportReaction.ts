@@ -6,6 +6,7 @@ import {
   useQueryClient,
 } from "@tanstack/react-query";
 
+import { trackEvent } from "@/src/lib/analytics/analytics";
 import { updateReportReaction } from "@/src/lib/api/report/reaction";
 import type {
   ReportDetailResult,
@@ -29,6 +30,18 @@ export function useReportReaction() {
     },
 
     onSuccess: (result, { reportId }) => {
+      if (result.my_reaction === "HELPFUL") {
+        trackEvent("report_like", {
+          report_id: reportId,
+          reaction: "helpful",
+        });
+      } else if (result.my_reaction === "INCORRECT") {
+        trackEvent("report_incorrect", {
+          report_id: reportId,
+          reaction: "incorrect",
+        });
+      }
+
       queryClient.setQueryData<ReportDetailResult>(
         ["report", "detail", reportId],
         (previous) => {
